@@ -1,16 +1,39 @@
-<?php 
-    if(isset($_POST)){
-        $my_username = $_POST['input_username'];
-        $my_password = $_POST['input_password'];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <?php 
+        if(isset($_POST)){
+            $my_username = $_POST['input_username'];
+            $my_password = $_POST['input_password'];
 
-        echo "Bạn đã đăng nhập thành công: {$my_username}";
-    }
-?>
+            $my_avatar = $_FILES['input_avatar'];
 
-<!-- Viết chương trình nhập dữ liệu từ form (1 form, 1 result)
-Bài 1:
-Nhập vào 2 số a và b, in ra tổng hiệu tích thương a và b
+            echo "Bạn đã đăng nhập thành công: {$my_username}";
+            echo "<br>";
 
-Bài 2:
-Nhập vào 3 số a, b, c. Giải PT bậc 2 ax^2 + bx + c = 0
- -->
+            echo "Tên file: {$my_avatar['name']}";
+            echo "<br>";
+
+            echo "Kích thước: {$my_avatar['size']}";
+            echo "<br>";
+
+            echo "Loại file: {$my_avatar['type']}";
+            echo "<br>";
+
+            $temp_path = $my_avatar['tmp_name'];
+            $new_path = 'uploads/' . $my_avatar['name'];
+
+            move_uploaded_file($temp_path, $new_path);
+
+            // echo "<img src='{$new_path}'>";
+        }
+    ?>
+    <img src="<?php echo $new_path; ?>">
+</body>
+</html>

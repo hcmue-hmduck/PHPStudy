@@ -6,26 +6,24 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="result1.php" method="post">
-        <label for="lb_username">Username:</label>
+    <form action="result1.php" method="post" enctype="multipart/form-data">
+        <label>Username:</label>
         <input type="text" name="input_username"/>
 
         <br>
 
-        <label for="lb_password">Password:</label>
+        <label>Password:</label>
         <input type="password" name="input_password"/>
+
+        <br>
+
+        <label>Avatar</label>
+        <input type="file" name="input_avatar"/>
 
         <br>
 
         <button type="submit" value="Login" name="btn_submit"> Sign up </button>
     </form>
 
-    <form>
-        <label>Họ và tên: </label>
-        <input type="text" name="input_fullname"/>
-
-        <br>
-
-    </form>
 </body>
 </html>
